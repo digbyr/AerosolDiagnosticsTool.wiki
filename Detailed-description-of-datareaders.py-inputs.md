@@ -6,6 +6,7 @@ The datareaders.py script reads in and standardizes data from various observatio
 
 - **interpret_t0tf(t0,tf):** interprets input dates and generate list of years. Requires two arguments: t0 (start time, in the format of YYYY (int), 'YYYY' (string), or 'YYYY-MM' (string)), tf (end time, same format as t0).
 - **standardize_grid(ds):** Standardizes fields by reordering onto lon = (-180,180), lat = (-90,90). It is used inside the functions below.
+- **standardize_time(ds,years,months)**: convert any nonstandard time coordinates. Currently only applies corrections to cases where the time axis ranges from 1-12 (months) or where the time axis is in the format YYYYMM (as int, float, or string).
 - **read_ensemble(model,expt,var,t0,tf):** reads in model data, assuming directory structure /model/experiment/var/ with all ensemble members located in the same directory. Requires six arguments: model (name of model to be read in), expt (experiment id), var (variable),  t0 (start time), tf (end time).
  - **read_single_file(model,t0,tf):** Reads in the single file at the path specified in the config file. Requires 3 arguments: model (the key used in the config file), t0 (start time), and tf (end time). Strictly speaking this does not need to be model data, it could also be an observation.
 - **read_misr(t0,tf):** reads MISR AOD. Requires two arguments: t0 (start time) and tf (end time).   
