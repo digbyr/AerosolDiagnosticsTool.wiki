@@ -18,7 +18,7 @@ There are two MODIS instruments, mounted on the Terra and Aqua satellites; these
 * Files can be downloaded directly from here: https://ladsweb.modaps.eosdis.nasa.gov/archive/allData/61/
 * Guidance on automating the downloading of data is available here: https://ladsweb.modaps.eosdis.nasa.gov/tools-and-services/data-download-scripts/
 
-Note that despite being monthly means, the MODIS files are named according to the year and day, where the day is the numerical value of the day on which the month starts (001, 032, ...). This varies depending on whether or not it is a leap year. It's therefore simplest to either rename the files or, as is done here, store them in a directory structure like /productcode/year/month/ with one file per month.
+Note that despite being monthly means, the MODIS files are named according to the year and day, where the day is the numerical value of the day on which the month starts (001, 032, ...). This varies depending on whether or not it is a leap year. 
 
 Brief overview of the AOD algorithms:
 
