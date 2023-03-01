@@ -6,6 +6,10 @@ The file `config.yaml` is where you determine what gets plotted. Its contents in
 
   * **figtag**: An identifying tag that will be used in naming the output pdfs.
 
+  * **varlist**: The list of variables you would like to plot. Can be `['aod','aaod','ae','dod']` or a subset thereof. Format: list of strings.
+
+  * **y0**, **yf**: the year from which to start and at which to end (inclusive).  Format: int.
+
   * **ens_models**: the names of models you would like to evaluate, whose data are stored in the /model/experiment/variable/ directory structure described below. All of the folders should be found at the path specified under `model_ensembles` in `datapaths.yaml`.  Format: a list of strings (can be empty, but does need to be a list).
 
   * **ens_expts**: the experiment that you would like to evaluate for each of the models in `ens_models`. Currently the Aerosol Diagnostics Tool does not support bridging experiments (eg historical into ssp245) although this is a feature that could be added in the future.
@@ -14,12 +18,9 @@ The file `config.yaml` is where you determine what gets plotted. Its contents in
 
   * **ind_runids**: the runids you would like to evaluate, which have been simulated with the models listed under `ind_models`. Format: a list of strings (can be empty, but does need to be a list).
 
-  * **varlist**: The list of variables you would like to plot. Can be `['aod','aaod','ae','dod']` or a subset thereof. Format: list of strings.
+  * **models_to_map**, **modeltags_to_map**: models and their "tags" (experiment for ensembles, runid for single realizations) for which to plot spatial maps comparing simulated variables to observations from MISR. Format: a list of strings (can be empty, but does need to be a list).
 
-  * **y0**: the year from which to start.  Format: int.
 
-  * **yf**: the year at which to end (inclusive). Format: int.
- 
 
 # datapaths.yaml
 
