@@ -4,21 +4,23 @@ There are three config files: `config.yaml`, `datapaths.yaml`, and `modelvars.ya
 
 The file `config.yaml` is where you determine what gets plotted. Its contents include:
 
-  * **figtag**: An identifying tag that will be used in naming the output pdfs.
-
   * **varlist**: The list of variables you would like to plot. Can be `['aod','aaod','ae','dod']` or a subset thereof. Format: list of strings.
+
+  * **figs_to_plot**: The list of figures you would like to plot. Can be `['seasonal_maps','compare_global','compare_landocn']` or a subset thereof. Recommendation: start with `['seasonal_maps','compare_global']`; I rarely use `compare_landocn` and it is not as polished as the other scripts. It also requires some extra inputs, see documentation (coming soon). Format: list of strings.
+
+  * **figtag**: An identifying tag that will be used in naming the output pdfs. (For compare_global and compare_landocn only; the seasonal_maps file is named after the model plotted. See [overview instructions](https://github.com/digbyr/AerosolDiagnosticsTool/wiki/Running-the-AerosolDiagnosticsTool) for more details.) 
 
   * **y0**, **yf**: the year from which to start and at which to end (inclusive).  Format: int.
 
-  * **ens_models**: the names of models you would like to evaluate, whose data are stored in the /model/experiment/variable/ directory structure described below. All of the folders should be found at the path specified under `model_ensembles` in `datapaths.yaml`.  Format: a list of strings (can be empty, but does need to be a list).
+  * **ens_models**: the names of models you would like to evaluate, whose data are stored in the /model/experiment/variable/ directory structure described below. All of the folders should be found at the path specified under `model_ensembles` in `datapaths.yaml`. The ensembles listed here will be plotted as an ensemble median and 5th-to-95th-percentile spread. Format: a list of strings (can be empty, but does need to be a list).
 
   * **ens_expts**: the experiment that you would like to evaluate for each of the models in `ens_models`. Currently the Aerosol Diagnostics Tool does not support bridging experiments (eg historical into ssp245) although this is a feature that could be added in the future.
 
-  * **ind_models**: the names of models you would like to evaluate, whose data are stored in the /model/runid/ directory structure described below. All of the folders should be found at the path specified under `model_singles` in `datapaths.yaml`.  Format: a list of strings (can be empty, but does need to be a list).
+  * **ind_models**: the names of models you would like to evaluate, whose data are stored in the /model/runid/ directory structure described below. All of the folders should be found at the path specified under `model_singles` in `datapaths.yaml`. The models listed here will be interpreted as single realizations and plotted as single lines. Format: a list of strings (can be empty, but does need to be a list).
 
   * **ind_runids**: the runids you would like to evaluate, which have been simulated with the models listed under `ind_models`. Format: a list of strings (can be empty, but does need to be a list).
 
-  * **models_to_map**, **modeltags_to_map**: models and their "tags" (experiment for ensembles, runid for single realizations) for which to plot spatial maps comparing simulated variables to observations from MISR. Format: a list of strings (can be empty, but does need to be a list).
+  * **models_to_map**, **modeltags_to_map**: models and their "tags" (experiment for ensembles, runid for single realizations) for which to plot seasonal maps. Format: a list of strings (can be empty, but does need to be a list).
 
 
 
@@ -38,10 +40,12 @@ The config file `datapaths.yaml` specifies the paths to the datasets you would l
 
  * **midas**: path to MIDAS data. This path should point to a directory that contains folders in the structure /year/GRID_RESOLUTION_0.1/, within which all files for the year are found. This directory structure is inherited from the Zenodo repository from which MIDAS data are downloaded.
 
+ * **polder**: path to POLDER-GRASP data. All of the POLDER-GRASP data are expected to be lumped together in one directory. We recommend using the "components" dataset (see [documentation](https://github.com/digbyr/AerosolDiagnosticsTool/wiki/Brief-overview-of-datasets-used-by-the-Aerosol-Diagnostics-Tool#polder-grasp)), so if you have multiple POLDER datasets this path may look something like /main_data_dir/POLDER-GRASP/monthly/components/.
+
 
 # modelvars.yaml
 
-The Aerosol Diagnostics Tool uses the variable names 'aod', 'aaod', and 'dod'for total, absorbing, and dust aerosol optical depths respectively, 'ae' for angstrom exponent, and 'lat' and 'lon' for latitude and longitude. If the model simulation data you would like to analyze uses different variable names, specify them here. 
+The Aerosol Diagnostics Tool uses the variable names 'aod', 'aaod', and 'dod' for total, absorbing, and dust aerosol optical depths respectively, 'ae' for angstrom exponent, and 'lat' and 'lon' for latitude and longitude. If the model simulation data you would like to analyze uses different variable names, specify them here. 
 
 e.g. if you are analyzing CMIP6 data, enter: 
 
