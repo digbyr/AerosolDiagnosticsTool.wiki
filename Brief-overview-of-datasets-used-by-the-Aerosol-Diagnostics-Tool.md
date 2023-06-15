@@ -1,6 +1,6 @@
 This page provides a brief description of observational datasets used by the Aerosol Diagnostics Tool, with an emphasis on where to find the data and official documentation. Notes are also provided on downloading simulated output from CMIP6 experiments using ESGF. 
 
-Contents: MODIS, MISR, CALIOP, MIDAS, and CMIP6 Earth System Models
+Contents: MODIS, MISR, CALIOP, MIDAS, POLDER-GRASP, and CMIP6 Earth System Models
 
 
 # MODIS
@@ -89,6 +89,7 @@ The MIDAS dataset is published for 2003-2017, at 0.1deg x 0.1deg x 1day resoluti
 
 Note that while coarse and fine dust optical depth estimates are included in the Zenodo repository, they are under development and are *not* recommended for use (see readme file accompanying the data). Caution is also advised when using the Angstrom exponent fields. The Aerosol Diagnostic Tool exclusively uses the total dust optical depth estimate ("Modis-total-dust-optical-depth-at-550nm").
 
+# POLDER-GRASP
 
 # CMIP6 Earth System Models
 Most data from CMIP6 can be found online on ESGF (the Earth System Grid Federation): https://esgf-node.llnl.gov/search/cmip6/
