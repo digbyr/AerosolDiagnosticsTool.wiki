@@ -1,1 +1,1 @@
-(coming soon)
+See documentation on ((datapaths.yaml))[https://github.com/digbyr/AerosolDiagnosticsTool/wiki/Config-File-Instructions#datapathsyaml] for the expected directory structure.
