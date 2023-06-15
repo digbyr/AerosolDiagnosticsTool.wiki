@@ -1,7 +1,5 @@
 **Required Python packages and commands for installation**
 
-Note: depending on Python version, `pip3` may be used instead of `pip`. To use conda, make sure it is installed.
-
 Check to make sure that you have the following installed: 
 * pandas: `conda install -c conda-forge pandas`
 * xarray: `conda install -c conda-forge xarray dask netCDF4 bottleneck`
