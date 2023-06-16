@@ -56,9 +56,10 @@ e.g. if you are analyzing CMIP6 data, enter:
     dod: od550dust
     ae: ae
 
+Additionally, if you are going to run the land-vs-ocean plots, you will need to include the landmask variable: 
+
+    lndmsk: sftlf
 
 Currently, the Tool assumes that all models use the same variable names, which may be a limitation if you wish to compare several different models against each other.
 
-If your model does use the variable names 'aod', 'aaod', 'ae', and 'dod', you should still enter them, like 'lat', 'lon', and 'ae' in the example above.
-
-If you are only going to be analyzing one variable, you can fill the others in or leave them blank.
+If your model does use the variable names 'aod', 'aaod', 'ae', and 'dod', you should can enter them, like 'lat', 'lon', and 'ae' in the example above, or you can leave them blank. Similarly, if you are only going to be analyzing one variable, you can fill the others in or leave them blank.
